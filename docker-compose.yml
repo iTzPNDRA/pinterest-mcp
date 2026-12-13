@@ -1,0 +1,22 @@
+# pinterest-mcp: nur im LAN (NAS 192.168.69.122:8095).
+# Keine Portweiterleitung, kein Reverse Proxy, kein QuickConnect.
+# ./data muss für UID 1000 (node) beschreibbar sein.
+services:
+  pinterest-mcp:
+    build: .
+    image: pinterest-mcp:latest
+    container_name: pinterest-mcp
+    ports:
+      - "8095:8095"
+    env_file: .env
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+    mem_limit: 256m
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
