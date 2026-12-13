@@ -81,22 +81,30 @@ Die fertige `.env` mit **Hochladen** in `/volume1/docker/pinterest-mcp` übertra
 
 Der Container läuft als Benutzer mit der UID **1000**. Der Ordner `data` muss für diese UID beschreibbar sein. Sonst meldet der Server beim Start, dass er nicht schreiben kann.
 
-Variante A, über File Station:
+Wichtig auf der Synology: Ordner in freigegebenen Ordnern werden über ACLs gesteuert. Nur den Eigentümer auf 1000 zu setzen reicht deshalb meist nicht. Im Protokoll steht dann weiter `DATA_DIR /data ist nicht beschreibbar`.
 
-1. Rechtsklick auf den Ordner `data`, **Eigenschaften**, Reiter **Berechtigungen**.
-2. Dem Benutzer oder der Gruppe, unter der der Container läuft, **Lesen/Schreiben** geben. Bei der Synology ist das oft nicht direkt auswählbar, dann Variante B nehmen.
+Variante A, über File Station (einfach):
 
-Variante B, einmalig über den Aufgabenplaner (als root):
+1. Rechtsklick auf den Ordner `data`, **Eigenschaften**, Reiter **Berechtigung**.
+2. **Erstellen**, Benutzer oder Gruppe **Everyone**, **Lesen** und **Schreiben** anhaken, **OK**, **Speichern**.
+3. Container neu starten.
+
+Folge: Andere DSM-Benutzer mit Zugriff auf den freigegebenen Ordner könnten `store.json` lesen. Die Pinterest-Tokens darin sind verschlüsselt, API-Keys liegen nur als Hash vor.
+
+Variante B, einmalig über den Aufgabenplaner (nur der Container hat Zugriff):
 
 1. DSM, **Systemsteuerung**, **Aufgabenplaner**, **Erstellen**, **Geplante Aufgabe**, **Benutzerdefiniertes Skript**.
 2. Benutzer: **root**. Aufgabe: `pinterest-mcp Rechte`.
 3. Befehl:
 
    ```
+   synoacltool -del /volume1/docker/pinterest-mcp/data
    chown 1000:1000 /volume1/docker/pinterest-mcp/data
+   chmod 700 /volume1/docker/pinterest-mcp/data
    ```
 
-4. Speichern, dann die Aufgabe **Ausführen** lassen. Danach die Aufgabe wieder löschen, sie wird nicht mehr gebraucht.
+4. Speichern, dann die Aufgabe **Ausführen** lassen. Danach die Aufgabe wieder löschen.
+5. Container neu starten.
 
 ## Schritt 5: Projekt im Container Manager anlegen
 
