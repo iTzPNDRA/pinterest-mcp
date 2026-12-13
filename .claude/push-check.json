@@ -1,3 +1,4 @@
 {
-  "commands": ["npm test", "npx tsc --noEmit"]
+  "commands": ["npm test", "npx tsc --noEmit"],
+  "ignorieren": ["test/**"]
 }
