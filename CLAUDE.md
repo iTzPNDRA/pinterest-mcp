@@ -1,9 +1,9 @@
 # pinterest-mcp
 
-MCP-Server für die Pinterest API v5. Läuft als Docker-Container auf dem NAS
-(192.168.69.122:8095) und wird im LAN von mehreren Kollegen genutzt. Jede Person
-verbindet ihr eigenes Pinterest-Konto. Node 22, TypeScript, MCP-SDK 1.x,
-Streamable HTTP.
+MCP-Server für die Pinterest API v5, Open Source (MIT). Läuft als Docker-Container im
+lokalen Netz (Port 8095) und wird von mehreren Personen genutzt. Jede Person verbindet
+ihr eigenes Pinterest-Konto. Node 22, TypeScript, MCP-SDK 1.x, Streamable HTTP.
+Image: ghcr.io/itzpndra/pinterest-mcp.
 
 ## Vokabular
 Nutzer        Eine Person mit eigenem MCP-API-Key, angelegt per Admin-CLI (src/cli.ts).
@@ -16,18 +16,19 @@ ALLOW_DELETE  Schalter in der .env. Nur bei true gibt es Lösch-Tools.
 ## Wer entscheidet
 - Code: Auth, Validierung der IDs, Token-Refresh, ob Lösch-Tools existieren.
 - Modell: welche Tools es im Auftrag des Nutzers aufruft. Der MCP-Client fragt den Nutzer.
-- Mensch: Pinterest-App anlegen, .env füllen, Container im Container Manager anlegen,
-  Nutzer anlegen, ALLOW_DELETE freigeben, push.
+- Mensch: Pinterest-App anlegen, .env füllen, Container anlegen, Nutzer anlegen,
+  ALLOW_DELETE freigeben, push und Release-Tags.
 
 ## Ablauf
-1. Änderung im Code, dann `npm test` und `npm run build`.
-2. `docker build .` lokal als Probe.
-3. Commit, wenn grün. Push nur auf Ansage.
-4. Auf dem NAS: Projektordner aktualisieren, im Container Manager Projekt neu bauen.
+1. Änderung im Code, dann `npm test`, `npx tsc --noEmit` und `npm run build`.
+2. Neue Tools nur mit Test. SPEC.md und die Tool-Liste in README.md/docs nachziehen.
+3. `docker build .` lokal als Probe.
+4. Commit, wenn grün. Push nur auf Ansage. Push auf main baut `latest` auf GHCR,
+   ein Tag `vX.Y.Z` baut die Version. CHANGELOG.md und package.json-Version vorher anheben.
 
 ## Nicht
 - .env, data/store.json oder Tokens lesen, ausgeben oder loggen.
-- Zugriff ohne API-Key, CORS öffnen oder den Port ins Internet weiterleiten.
+- Zugriff ohne API-Key, CORS öffnen oder Port-Weiterleitung ins Internet empfehlen.
 - Lösch-Tools ohne ALLOW_DELETE registrieren.
 - Ein Nutzer darf nie mit den Pinterest-Tokens eines anderen arbeiten.
-- Per SSH auf dem NAS arbeiten. Container legt der Mensch per GUI an.
+- Private Angaben ins Repo (echte IPs, Namen, Firmen). Beispieladresse: 192.168.1.50.

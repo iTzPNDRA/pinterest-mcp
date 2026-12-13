@@ -1,10 +1,14 @@
-# pinterest-mcp: nur im LAN (NAS 192.168.69.122:8095).
-# Keine Portweiterleitung, kein Reverse Proxy, kein QuickConnect.
+# pinterest-mcp: nur im LAN betreiben (Beispiel: http://192.168.1.50:8095).
+# Keine Portweiterleitung ins Internet, kein öffentlicher Reverse Proxy.
 # ./data muss für UID 1000 (node) beschreibbar sein.
 services:
   pinterest-mcp:
-    build: .
-    image: pinterest-mcp:latest
+    # Fertiges Image von GHCR (linux/amd64 und linux/arm64).
+    image: ghcr.io/itzpndra/pinterest-mcp:latest
+    # Alternative: selbst aus dem Quellcode bauen. Dazu die zwei Zeilen unten
+    # einkommentieren und die image-Zeile oben auskommentieren.
+    # build: .
+    # image: pinterest-mcp:local
     container_name: pinterest-mcp
     ports:
       - "8095:8095"

@@ -223,6 +223,48 @@ const SPECS: Spec[] = [
     build: (a) => ({ method: "DELETE", path: `/boards/${enc(a.board_id)}` }),
     deleteOnly: true,
   },
+  {
+    name: "pinterest_board_sections_update",
+    description: "Rename a section of a board.",
+    shape: { board_id: id, section_id: id, name: z.string().min(1).max(180) },
+    hints: UPDATE,
+    build: (a) => ({ method: "PATCH", path: `/boards/${enc(a.board_id)}/sections/${enc(a.section_id)}`, body: { name: a.name } }),
+  },
+  {
+    name: "pinterest_board_section_pins_list",
+    description: "List the pins in a section of a board.",
+    shape: { board_id: id, section_id: id, page_size: pageSize, bookmark },
+    hints: RO,
+    build: (a) => ({
+      method: "GET",
+      path: `/boards/${enc(a.board_id)}/sections/${enc(a.section_id)}/pins`,
+      query: pick(a, ["page_size", "bookmark"]) as any,
+    }),
+  },
+  {
+    name: "pinterest_user_top_pins",
+    description: "Get the user's top pins for a date range, ranked by the chosen metric.",
+    shape: {
+      start_date: date,
+      end_date: date,
+      sort_by: z.enum(["ENGAGEMENT", "IMPRESSION", "OUTBOUND_CLICK", "PIN_CLICK", "SAVE"]),
+      num_of_pins: z.number().int().min(1).max(50).default(10),
+    },
+    hints: RO,
+    build: (a) => ({
+      method: "GET",
+      path: "/user_account/analytics/top_pins",
+      query: pick(a, ["start_date", "end_date", "sort_by", "num_of_pins"]) as any,
+    }),
+  },
+  {
+    name: "pinterest_board_sections_delete",
+    description: "Permanently delete a section of a board.",
+    shape: { board_id: id, section_id: id },
+    hints: DEL,
+    build: (a) => ({ method: "DELETE", path: `/boards/${enc(a.board_id)}/sections/${enc(a.section_id)}` }),
+    deleteOnly: true,
+  },
 ];
 
 export function toolNames(allowDelete: boolean): string[] {

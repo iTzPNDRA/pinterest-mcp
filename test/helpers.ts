@@ -60,6 +60,8 @@ export class FakePinterest {
   rejectTokens = new Set<string>();
   seenAuth: string[] = [];
   lastPinBody: unknown;
+  /** Alle Anfragen an die API (ohne OAuth): Methode, Pfad, Query, Body. */
+  requests: Array<{ method: string; path: string; query: Record<string, string>; body: string }> = [];
 
   async start(): Promise<void> {
     this.server = createServer((req, res) => {
@@ -98,6 +100,7 @@ export class FakePinterest {
         const auth = req.headers.authorization ?? "";
         const tok = auth.replace(/^Bearer /, "");
         this.seenAuth.push(tok);
+        this.requests.push({ method: req.method ?? "", path: url.pathname, query: Object.fromEntries(url.searchParams), body });
         if (this.rejectTokens.has(tok)) return send(401, { message: "expired" });
         const who = tok.replace(/^acc-/, "").replace(/-new\d+$/, "");
         if (url.pathname === "/v5/user_account") return send(200, { username: `pin-${who}` });
@@ -105,6 +108,9 @@ export class FakePinterest {
         if (url.pathname === "/v5/pins" && req.method === "POST") {
           this.lastPinBody = JSON.parse(body);
           return send(201, { id: "99" });
+        }
+        if (/^\/v5\/(boards\/[^/]+\/sections\/[^/]+(\/pins)?|user_account\/analytics\/top_pins)$/.test(url.pathname)) {
+          return send(200, { ok: true });
         }
         send(404, { message: "not found" });
       });
