@@ -17,7 +17,7 @@ export interface Config {
 
 const schema = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(8095),
-  PUBLIC_BASE_URL: z.string().url().default("http://192.168.69.122:8095"),
+  PUBLIC_BASE_URL: z.string().url().default("http://localhost:8095"),
   PINTEREST_APP_ID: z.string().default(""),
   PINTEREST_APP_SECRET: z.string().default(""),
   PINTEREST_REDIRECT_URI: z.string().url().optional(),

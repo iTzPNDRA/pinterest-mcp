@@ -28,11 +28,11 @@ Dockerfile, docker-compose.yml, .dockerignore, .env.example, .gitignore
 ## Konfiguration (.env.example, alle Namen genau so)
 ```
 PORT=8095
-PUBLIC_BASE_URL=http://192.168.69.122:8095
+PUBLIC_BASE_URL=http://192.168.1.50:8095
 PINTEREST_APP_ID=
 PINTEREST_APP_SECRET=
 # Muss exakt so im Pinterest-Developer-Portal eingetragen sein.
-PINTEREST_REDIRECT_URI=http://192.168.69.122:8095/oauth/callback
+PINTEREST_REDIRECT_URI=http://192.168.1.50:8095/oauth/callback
 # Trial Access: https://api-sandbox.pinterest.com/v5
 PINTEREST_API_BASE=https://api.pinterest.com/v5
 # 32 Byte als Base64, erzeugen mit: node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
@@ -182,3 +182,35 @@ Nie Keys, Tokens, Codes, Query-Strings von /oauth/callback oder Request-Bodys.
   (`StreamableHTTPClientTransport` mit Bearer-Header) ruft tools/list und pinterest_boards_list
   auf; Nutzer A sieht nie Daten mit Token von Nutzer B.
 - oauth: state wird geprüft und nur einmal akzeptiert; Callback speichert verschlüsselte Tokens.
+
+---
+
+# v1.1: Öffentliches Repo (Stand 2026-12-13)
+
+Repo wird öffentlich: github.com/iTzPNDRA/pinterest-mcp, Lizenz MIT, forkbar.
+Keine privaten Angaben im Repo (keine echte LAN-IP, keine Namen, keine Firma).
+Beispieladresse überall: `http://192.168.1.50:8095`.
+
+## Neue Tools
+| Tool | Methode und Pfad | Parameter |
+|---|---|---|
+| pinterest_board_sections_update | PATCH /boards/{board_id}/sections/{section_id} | board_id, section_id, name |
+| pinterest_board_section_pins_list | GET /boards/{board_id}/sections/{section_id}/pins | board_id, section_id, page_size?, bookmark? |
+| pinterest_user_top_pins | GET /user_account/analytics/top_pins | start_date, end_date, sort_by (ENGAGEMENT, IMPRESSION, OUTBOUND_CLICK, PIN_CLICK, SAVE), num_of_pins? (1–50, Default 10) |
+| pinterest_board_sections_delete | DELETE /boards/{board_id}/sections/{section_id} | board_id, section_id – nur bei ALLOW_DELETE=true |
+
+Damit 23 Tools, davon 3 Lösch-Tools (pins_delete, boards_delete, board_sections_delete).
+ALLOW_DELETE bleibt Standard `false`.
+
+## Änderungen
+- `PUBLIC_BASE_URL` Default `http://localhost:8095`.
+- package.json: version 1.1.0, license MIT, description, repository, keywords.
+- Docker-Image auf GHCR: `ghcr.io/itzpndra/pinterest-mcp` (`latest` von main, `vX.Y.Z` von Tags),
+  linux/amd64 + linux/arm64, OCI-Labels (source, description, licenses).
+- docker-compose.yml nutzt `image: ghcr.io/itzpndra/pinterest-mcp:latest`; Build aus Quelle als
+  auskommentierte Alternative. Kommentarkopf generisch (nur LAN, kein Port ins Internet).
+- `.github/workflows/ci.yml`: push/PR → npm ci, typecheck, test, build, docker build (ohne push).
+- `.github/workflows/release.yml`: push auf main und Tags `v*` → buildx multi-arch → GHCR,
+  `permissions: contents: read, packages: write`, Actions auf Major-Versionen gepinnt.
+- `.github/dependabot.yml`: npm, github-actions, docker; wöchentlich.
+- CHANGELOG.md, LICENSE (MIT, Copyright 2026 iTzPNDRA), SECURITY.md, CONTRIBUTING.md.
