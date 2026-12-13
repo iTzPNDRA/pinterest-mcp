@@ -1,4 +1,4 @@
-FROM node:22-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
@@ -6,7 +6,7 @@ COPY tsconfig.json ./
 COPY src ./src
 RUN npm run build
 
-FROM node:22-alpine
+FROM node:26-alpine
 LABEL org.opencontainers.image.source="https://github.com/iTzPNDRA/pinterest-mcp" \
       org.opencontainers.image.description="MCP server for the Pinterest API v5 (multi-user, Streamable HTTP, LAN)" \
       org.opencontainers.image.licenses="MIT"
