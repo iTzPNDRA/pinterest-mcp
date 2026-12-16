@@ -3,7 +3,7 @@
 Verbindliche Vorgabe für die Umsetzung. Abweichungen nur mit Begründung im Bericht.
 
 ## Stack
-- Node 22, TypeScript (strict), ESM (`"type": "module"`), Build mit `tsc` nach `dist/`.
+- Node 26, TypeScript (strict), ESM (`"type": "module"`), Build mit `tsc` nach `dist/`.
 - Laufzeit-Abhängigkeiten, möglichst wenige: `@modelcontextprotocol/sdk` (aktuelle 1.x), `zod`
   (die Version, die das SDK erwartet), `express`. Kein axios: native `fetch`. Kein dotenv:
   Variablen kommen über Docker `env_file`; lokal `node --env-file`.

@@ -47,7 +47,7 @@ $k=[Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetB
 
 Der Befehl schreibt eine Datei `.env` mit einem neuen Schlüssel. Die Endung ist `.env` ohne `.txt`.
 
-**Variante B: mit Node.js 22:**
+**Variante B: mit Node.js 26:**
 
 1. Im Terminal ausführen:
 

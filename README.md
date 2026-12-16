@@ -96,7 +96,7 @@ Alle Werte stehen in der `.env`. Die Vorlage ist `.env.example`.
 | `DATA_DIR` | `/data` | Speicherort der Store-Datei im Container. Im Container nicht ändern. |
 | `ALLOWED_HOSTS` | leer | Kommagetrennte Host-Namen für den DNS-Rebinding-Schutz. Leer heißt: nur der Host aus `PUBLIC_BASE_URL` und `localhost`. |
 
-Den Schlüssel `TOKEN_ENCRYPTION_KEY` erzeugt man mit Node.js 22:
+Den Schlüssel `TOKEN_ENCRYPTION_KEY` erzeugt man mit Node.js 26:
 
 ```
 node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
@@ -118,7 +118,7 @@ Details und Meldung von Sicherheitslücken: [SECURITY.md](SECURITY.md).
 
 ## Entwicklung
 
-Voraussetzung: Node.js 22.
+Voraussetzung: Node.js 26.
 
 ```
 npm ci

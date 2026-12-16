@@ -2,7 +2,7 @@
 
 MCP-Server für die Pinterest API v5, Open Source (MIT). Läuft als Docker-Container im
 lokalen Netz (Port 8095) und wird von mehreren Personen genutzt. Jede Person verbindet
-ihr eigenes Pinterest-Konto. Node 22, TypeScript, MCP-SDK 1.x, Streamable HTTP.
+ihr eigenes Pinterest-Konto. Node 26, TypeScript, MCP-SDK 1.x, Streamable HTTP.
 Image: ghcr.io/itzpndra/pinterest-mcp.
 
 ## Vokabular
