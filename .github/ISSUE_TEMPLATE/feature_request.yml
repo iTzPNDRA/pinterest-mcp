@@ -1,0 +1,20 @@
+name: Feature request
+description: A new tool or an improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you want to do?
+      description: Describe the task from the user's point of view.
+    validations:
+      required: true
+  - type: input
+    id: endpoint
+    attributes:
+      label: Pinterest API endpoint
+      description: If it needs a new tool, e.g. `GET /boards/{board_id}/sections`.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else

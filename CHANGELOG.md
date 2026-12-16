@@ -4,6 +4,16 @@ Alle wichtigen Änderungen an diesem Projekt. Format nach
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionierung nach
 [SemVer](https://semver.org/lang/de/).
 
+## [1.1.1] - 2026-12-16
+
+### Geändert
+- Laufzeit Node.js 26 (LTS) statt 22: Docker-Image `node:26-alpine`, CI, `@types/node` 26 und Doku.
+- README auf Englisch als Hauptsprache, die deutsche Fassung liegt in `README.de.md`.
+
+### Hinzugefügt
+- Header-Grafik und Vorschaubild für Links (`docs/assets/`, erzeugt mit `docs/assets/build.py`).
+- Vorlagen für Issues (Fehler, Wunsch) und Pull Requests. Sicherheitslücken verweisen auf die private Meldung.
+
 ## [1.1.0] - 2026-12-13
 
 ### Hinzugefügt

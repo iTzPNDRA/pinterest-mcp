@@ -1,6 +1,6 @@
 {
   "name": "pinterest-mcp",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "MCP server for the Pinterest API v5: multi-user, OAuth, encrypted token store, Streamable HTTP",
   "license": "MIT",
   "repository": {

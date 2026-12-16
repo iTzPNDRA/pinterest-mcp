@@ -1,0 +1,48 @@
+name: Bug report
+description: Something does not work as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not post API keys, Pinterest tokens, app secrets or `TOKEN_ENCRYPTION_KEY` values.
+        Security issues go through **Security → Report a vulnerability**, not here.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Image tag or commit, e.g. `v1.1.1` or `latest`.
+    validations:
+      required: true
+  - type: dropdown
+    id: setup
+    attributes:
+      label: How do you run it?
+      options:
+        - Docker image from GHCR
+        - Docker, built from source
+        - Node.js without Docker
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: MCP client
+      description: e.g. Claude Code, Claude Desktop via mcp-remote.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Tool name and arguments if a tool call fails.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Output of `docker logs pinterest-mcp`, with anything secret removed.
+      render: text

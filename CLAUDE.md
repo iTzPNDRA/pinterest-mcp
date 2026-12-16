@@ -21,7 +21,7 @@ ALLOW_DELETE  Schalter in der .env. Nur bei true gibt es Lösch-Tools.
 
 ## Ablauf
 1. Änderung im Code, dann `npm test`, `npx tsc --noEmit` und `npm run build`.
-2. Neue Tools nur mit Test. SPEC.md und die Tool-Liste in README.md/docs nachziehen.
+2. Neue Tools nur mit Test. SPEC.md und die Tool-Liste in README.md, README.de.md und docs nachziehen.
 3. `docker build .` lokal als Probe.
 4. Commit, wenn grün. Push nur auf Ansage. Push auf main baut `latest` auf GHCR,
    ein Tag `vX.Y.Z` baut die Version. CHANGELOG.md und package.json-Version vorher anheben.
